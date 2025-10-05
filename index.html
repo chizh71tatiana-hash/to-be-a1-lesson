@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>A1 Lesson: Verb “to be” — Асинхронный урок для взрослых</title>
+  <meta name="description" content="Асинхронный урок по английской грамматике: глагол to be (уровень Starter/A1) — теория, примеры, задания с автопроверкой и прогрессом." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;           /* slate-900 */
+      --panel: #111827F2;      /* stone dark with alpha */
+      --text: #e5e7eb;         /* zinc-200 */
+      --muted: #cbd5e1;        /* slate-300 */
+      --accent: #22d3ee;       /* cyan-400 */
+      --accent-2: #a78bfa;     /* violet-400 */
+      --ok: #22c55e;           /* green-500 */
+      --warn: #f59e0b;         /* amber-500 */
+      --bad: #ef4444;          /* red-500 */
+      --card: #0b1022cc;       /* translucent */
+      --shadow: 0 20px 50px rgba(0,0,0,.35);
+    }
+
+    [data-theme="light"]{
+      --bg: #f6f9ff;
+      --panel: #ffffffdd;
+      --text: #0b1220;
+      --muted: #334155;
+      --accent: #0ea5e9;
+      --accent-2: #7c3aed;
+      --card: #ffffffee;
+      --shadow: 0 14px 40px rgba(0,0,0,.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 700px at 15% -10%, rgba(34,211,238,.35), transparent 60%),
+                  radial-gradient(900px 600px at 90% -10%, rgba(167,139,250,.25), transparent 60%),
+                  linear-gradient(180deg, var(--bg), #060b1b);
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+    header.hero {
+      padding: 28px; border-radius: 24px; background: linear-gradient(135deg, rgba(34,211,238,.12), rgba(167,139,250,.12));
+      box-shadow: var(--shadow);
+    }
+
+    .flex { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .space { justify-content: space-between; }
+
+    h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 8px 0 10px; }
+    h2 { font-size: clamp(22px, 3.2vw, 30px); margin: 10px 0 12px; }
+    h3 { font-size: 20px; margin: 10px 0; }
+    p, li { font-size: 16px; }
+    .muted { color: var(--muted); }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 999px; font-weight: 600;
+      background: linear-gradient(135deg, rgba(34,211,238,.18), rgba(167,139,250,.18));
+      border: 1px solid rgba(255,255,255,.15);
+    }
+
+    .toolbar { margin-top: 12px; gap: 12px; }
+    .btn {
+      appearance: none; border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 600;
+      color: #0b1220; background: white; cursor: pointer; box-shadow: var(--shadow);
+    }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,.2); }
+    .btn.accent { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: white; }
+    .btn.small { padding: 8px 10px; font-size: 14px; }
+
+    .progress { height: 10px; background: rgba(255,255,255,.15); border-radius: 999px; overflow: hidden; width: 100%; }
+    .progress > span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .4s ease; }
+
+    .grid { display: grid; gap: 18px; }
+    @media (min-width: 900px){
+      .grid.cols-2 { grid-template-columns: 1fr 1fr; }
+      .grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 18px; box-shadow: var(--shadow); }
+    .card h3 { margin-top: 0; }
+
+    table { width: 100%; border-collapse: collapse; overflow: hidden; border-radius: 12px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px dashed rgba(255,255,255,.18); }
+    thead th { background: rgba(255,255,255,.06); }
+
+    .kbd { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); }
+
+    .exercise { position: relative; }
+    .exercise .check-row { display: flex; gap: 10px; align-items: center; margin-top: 10px; }
+    .pill { padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .3px; }
+    .ok { background: rgba(34,197,94,.15); color: #86efac; border: 1px solid rgba(34,197,94,.35); }
+    .bad { background: rgba(239,68,68,.15); color: #fecaca; border: 1px solid rgba(239,68,68,.35); }
+    .warn { background: rgba(245,158,11,.15); color: #fde68a; border: 1px solid rgba(245,158,11,.35); }
+
+    .drag-area { display: flex; flex-wrap: wrap; gap: 10px; }
+    .token { padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); cursor: grab; user-select: none; }
+    .dropzone { min-width: 120px; min-height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 6px 10px; border-radius: 12px; border: 2px dashed rgba(255,255,255,.25); }
+    .dropzone.filled { border-style: solid; }
+
+    .inputs-grid { display: grid; gap: 10px; }
+    @media (min-width: 700px){ .inputs-grid { grid-template-columns: repeat(2, 1fr); } }
+    input[type="text"], textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.06); color: var(--text);
+    }
+    textarea { min-height: 70px; }
+
+    .footer { text-align: center; color: var(--muted); padding: 40px 10px; }
+    .divider { height: 1px; background: rgba(255,255,255,.15); margin: 16px 0; }
+
+    .note { font-size: 14px; color: var(--muted); }
+    .hint { border-left: 4px solid var(--accent); padding-left: 10px; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="flex space">
+        <div>
+          <span class="badge" aria-label="уровень A1">🔰 Starter / A1 • Grammar</span>
+          <h1>Глагол <span style="color:var(--accent)">to be</span> — Асинхронный урок для взрослых</h1>
+          <p class="muted">Цель: уверенно использовать формы <em>am / is / are</em> в утверждениях, вопросах, отрицаниях и кратких ответах. Время: ~35–45 минут.</p>
+        </div>
+        <div class="toolbar flex">
+          <button class="btn ghost small" id="themeBtn" aria-pressed="false" title="Переключить тему">🌓 Тема</button>
+          <button class="btn ghost small" id="resetBtn" title="Сбросить прогресс">♻️ Сброс</button>
+          <a class="btn accent small" href="#itog">Завершить →</a>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="flex" style="gap:14px; align-items:center">
+        <strong style="min-width:120px">Прогресс</strong>
+        <div class="progress" aria-label="progress"><span id="progressBar" style="width:0%"></span></div>
+        <span id="progressText" class="muted" style="min-width:70px; text-align:right">0%</span>
+      </div>
+    </header>
+
+    <section class="grid cols-2" style="margin-top:18px">
+      <div class="card">
+        <h3>Результаты урока</h3>
+        <ul>
+          <li>Знаете формы: <span class="kbd">I am</span>, <span class="kbd">you are</span>, <span class="kbd">he/she/it is</span>, <span class="kbd">we/they are</span>.</li>
+          <li>Строите вопросы и отрицания: <span class="kbd">Are you…?</span>, <span class="kbd">I am not…</span>.</li>
+          <li>Даете краткие ответы: <span class="kbd">Yes, I am.</span> / <span class="kbd">No, she isn’t.</span></li>
+          <li>Избегаете типичных ошибок (русское мышление ≠ английский «есть»).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Как работать асинхронно</h3>
+        <ol>
+          <li>Смотрите теорию короткими блоками.</li>
+          <li>Сразу выполняйте задачу под блоком и жмите <b>Проверить</b>.</li>
+          <li>Если слишком легко/сложно — отметьте в конце в блоке “Обратная связь”.</li>
+        </ol>
+        <p class="note">Вся статистика хранится только у вас в браузере (<span class="kbd">localStorage</span>).</p>
+      </div>
+    </section>
+
+    <!-- Разминка -->
+    <section id="warmup" class="card exercise" data-ex="warmup">
+      <h2>0) Разминка: мини‑тест (2 вопроса)</h2>
+      <form>
+        <p><b>1.</b> I ___ a student.
+          <label><input type="radio" name="q1" value="am"> am</label>
+          <label><input type="radio" name="q1" value="is"> is</label>
+          <label><input type="radio" name="q1" value="are"> are</label>
+        </p>
+        <p><b>2.</b> She ___ from Spain.
+          <label><input type="radio" name="q2" value="am"> am</label>
+          <label><input type="radio" name="q2" value="is"> is</label>
+          <label><input type="radio" name="q2" value="are"> are</label>
+        </p>
+      </form>
+      <div class="check-row">
+        <button class="btn small" data-check>Проверить</button>
+        <span class="pill warn" data-status>Не проверено</span>
+        <button class="btn ghost small" data-show>Показать ответы</button>
+      </div>
+      <p class="note">Подсказка: <span class="hint">I <b>am</b>, she <b>is</b></span>.</p>
+    </section>
+
+    <!-- Теория -->
+    <section id="theory" class="card">
+      <h2>1) Теория: форма и смысл</h2>
+      <div class="grid cols-2">
+        <div>
+          <h3>Формы</h3>
+          <table>
+            <thead><tr><th>Местоимение</th><th>Форма</th><th>Сокращение</th></tr></thead>
+            <tbody>
+              <tr><td>I</td><td>am</td><td>I’m</td></tr>
+              <tr><td>you</td><td>are</td><td>you’re</td></tr>
+              <tr><td>he / she / it</td><td>is</td><td>he’s / she’s / it’s</td></tr>
+              <tr><td>we</td><td>are</td><td>we’re</td></tr>
+              <tr><td>they</td><td>are</td><td>they’re</td></tr>
+            </tbody>
+          </table>
+          <p class="note">В русском часто опускается «есть». В английском <b>to be</b> обязателен: <em>I’m at home</em> (= Я дома).</p>
+        </div>
+        <div>
+          <h3>Вопросы, отрицания, короткие ответы</h3>
+          <ul>
+            <li><b>Вопрос</b>: переставьте <em>am/is/are</em> вперед: <span class="kbd">Are you a doctor?</span></li>
+            <li><b>Отрицание</b>: <em>am not / isn’t / aren’t</em>: <span class="kbd">I’m not tired.</span></li>
+            <li><b>Короткие ответы</b>: <span class="kbd">Yes, I am.</span> / <span class="kbd">No, she isn’t.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Практика 1: drag&drop -->
+    <section id="ex1" class="card exercise" data-ex="match">
+      <h2>2) Практика: соотнесите местоимение и форму</h2>
+      <p>Перетащите карточки <b>am / is / are</b> к правильным местоимениям.</p>
+      <div class="grid cols-2">
+        <div>
+          <div class="drag-area" aria-label="tokens" id="tokens">
+            <span class="token" draggable="true" data-token="am">am</span>
+            <span class="token" draggable="true" data-token="is">is</span>
+            <span class="token" draggable="true" data-token="are">are</span>
+            <span class="token" draggable="true" data-token="are">are</span>
+            <span class="token" draggable="true" data-token="is">is</span>
+            <span class="token" draggable="true" data-token="are">are</span>
+            <span class="token" draggable="true" data-token="is">is</span>
+          </div>
+        </div>
+        <div class="inputs-grid" id="matchZones">
+          <div><b>I</b> → <span class="dropzone" data-solution="am"></span></div>
+          <div><b>you</b> → <span class="dropzone" data-solution="are"></span></div>
+          <div><b>he</b> → <span class="dropzone" data-solution="is"></span></div>
+          <div><b>she</b> → <span class="dropzone" data-solution="is"></span></div>
+          <div><b>it</b> → <span class="dropzone" data-solution="is"></span></div>
+          <div><b>we</b> → <span class="dropzone" data-solution="are"></span></div>
+          <div><b>they</b> → <span class="dropzone" data-solution="are"></span></div>
+        </div>
+      </div>
+      <div class="check-row">
+        <button class="btn small" data-check>Проверить</button>
+        <span class="pill warn" data-status>Не проверено</span>
+        <button class="btn ghost small" data-show>Показать ответы</button>
+      </div>
+    </section>
+
+    <!-- Практика 2: fill-in -->
+    <section id="ex2" class="card exercise" data-ex="fill">
+      <h2>3) Практика: вставьте форму <em>to be</em></h2>
+      <p>Введите правильную форму (<em>am / is / are</em>). Используйте <b>полные формы</b> (например, <i>is</i>, не <i>’s</i>).</p>
+      <div class="inputs-grid">
+        <label>1) I ___ from Turkey. <input type="text" data-id="f1" placeholder="am/is/are"></label>
+        <label>2) We ___ at work today. <input type="text" data-id="f2"></label>
+        <label>3) She ___ a designer. <input type="text" data-id="f3"></label>
+        <label>4) They ___ not at home. <input type="text" data-id="f4"></label>
+        <label>5) ___ you ready? <input type="text" data-id="f5"></label>
+        <label>6) It ___ cold. <input type="text" data-id="f6"></label>
+      </div>
+      <div class="check-row">
+        <button class="btn small" data-check>Проверить</button>
+        <span class="pill warn" data-status>Не проверено</span>
+        <button class="btn ghost small" data-show>Показать ответы</button>
+      </div>
+      <p class="note">Подсказка: <span class="hint">We <b>are</b>, She <b>is</b>, I <b>am</b></span>.</p>
+    </section>
+
+    <!-- Практика 3: transform -->
+    <section id="ex3" class="card exercise" data-ex="transform">
+      <h2>4) Практика: преобразуйте</h2>
+      <p>Для каждого предложения напишите <b>отрицание</b> и <b>вопрос</b>. Примеры: <span class="kbd">He isn’t at home.</span> / <span class="kbd">Is he at home?</span></p>
+      <div class="inputs-grid">
+        <div>
+          <p><b>a)</b> He is at work.</p>
+          <label>Отрицание <textarea data-id="t1n" placeholder="He isn’t / is not at work."></textarea></label>
+          <label>Вопрос <textarea data-id="t1q" placeholder="Is he at work?"></textarea></label>
+        </div>
+        <div>
+          <p><b>b)</b> They are late.</p>
+          <label>Отрицание <textarea data-id="t2n"></textarea></label>
+          <label>Вопрос <textarea data-id="t2q"></textarea></label>
+        </div>
+        <div>
+          <p><b>c)</b> I am hungry.</p>
+          <label>Отрицание <textarea data-id="t3n"></textarea></label>
+          <label>Вопрос <textarea data-id="t3q"></textarea></label>
+        </div>
+      </div>
+      <div class="check-row">
+        <button class="btn small" data-check>Проверить</button>
+        <span class="pill warn" data-status>Не проверено</span>
+        <button class="btn ghost small" data-show>Показать ответы</button>
+      </div>
+      <p class="note">Не забывайте инверсию в вопросе (глагол впереди): <span class="kbd">Are they…?</span></p>
+    </section>
+
+    <!-- Практика 4: диалоги -->
+    <section id="ex4" class="card exercise" data-ex="selects">
+      <h2>5) Практика: мини‑диалоги</h2>
+      <p>Выберите вариант, чтобы закончить реплики.</p>
+      <div class="grid cols-2">
+        <div>
+          <p><b>1)</b> — <em>Where are you from?</em><br>
+             — I <select data-id="s1"><option value="">—</option><option>am</option><option>is</option><option>are</option></select> from Poland.
+          </p>
+        </div>
+        <div>
+          <p><b>2)</b> — <em>Is she your manager?</em><br>
+             — No, she <select data-id="s2"><option value="">—</option><option>isn’t</option><option>aren’t</option><option>am not</option></select>.
+          </p>
+        </div>
+        <div>
+          <p><b>3)</b> — <em>Are they here?</em><br>
+             — Yes, they <select data-id="s3"><option value="">—</option><option>is</option><option>are</option><option>am</option></select>.
+          </p>
+        </div>
+        <div>
+          <p><b>4)</b> — <em>What is it?</em><br>
+             — It <select data-id="s4"><option value="">—</option><option>is</option><option>are</option><option>am</option></select> a coffee machine.
+          </p>
+        </div>
+      </div>
+      <div class="check-row">
+        <button class="btn small" data-check>Проверить</button>
+        <span class="pill warn" data-status>Не проверено</span>
+        <button class="btn ghost small" data-show>Показать ответы</button>
+      </div>
+    </section>
+
+    <!-- Типичные ошибки -->
+    <section class="card">
+      <h2>6) Типичные ошибки (и как их избежать)</h2>
+      <ul>
+        <li><b>∅ глагола be</b>: ✗ <em>I in the office</em> → ✓ <em>I’m in the office.</em></li>
+        <li><b>Неправильная форма</b>: ✗ <em>She are…</em> → ✓ <em>She is…</em></li>
+        <li><b>Русский порядок</b>: ✗ <em>You student?</em> → ✓ <em>Are you a student?</em></li>
+        <li><b>Сокращения</b>: в вопросах сокращаете редко. Не пишите ✗ <em>’s she</em>, пишите ✓ <em>Is she…?</em></li>
+      </ul>
+    </section>
+
+    <!-- Итог -->
+    <section id="itog" class="card">
+      <h2>Итог и домашняя практика</h2>
+      <div class="grid cols-3">
+        <div>
+          <h3>Ваш результат</h3>
+          <p>Верных ответов: <b><span id="score">0</span>%</b></p>
+          <button class="btn" id="recalc">Пересчитать</button>
+        </div>
+        <div>
+          <h3>Что дальше</h3>
+          <ul>
+            <li>Напишите 5 предложений о себе с <em>to be</em>.</li>
+            <li>Спросите 3 вопроса у друга: <em>Are you…?</em></li>
+            <li>Ответьте коротко: <em>Yes, I am / No, I’m not.</em></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Обратная связь</h3>
+          <p class="note">Слишком легко / сложно? Напишите преподавателю: какие задания были простыми/трудными.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© A1 Lesson — Verb “to be”. Сделано для самостоятельного обучения. Тема: <span class="kbd">light/dark</span>, прогресс: <span class="kbd">localStorage</span>.</p>
+    </footer>
+  </div>
+
+<script>
+(function(){
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const KEY = 'toBeA1Progress_v1';
+  const THEMEC = 'toBe_theme';
+
+  const state = JSON.parse(localStorage.getItem(KEY) || '{}');
+  const themeSaved = localStorage.getItem(THEMEC);
+  if(themeSaved){ document.documentElement.setAttribute('data-theme', themeSaved); }
+
+  // Theme toggle
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn?.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme');
+    const next = cur === 'light' ? '' : 'light';
+    if(next){ document.documentElement.setAttribute('data-theme', next); }
+    else { document.documentElement.removeAttribute('data-theme'); }
+    localStorage.setItem(THEMEC, next);
+  });
+
+  // Reset
+  document.getElementById('resetBtn')?.addEventListener('click', () => {
+    if(confirm('Сбросить все ответы и прогресс?')){
+      localStorage.removeItem(KEY);
+      location.reload();
+    }
+  });
+
+  // Progress helpers
+  function setProgress(id, val){ state[id] = val; localStorage.setItem(KEY, JSON.stringify(state)); updateProgressUI(); }
+  function getProgress(id){ return state[id]; }
+  function updateProgressUI(){
+    const flags = ['warmup','match','fill','transform','selects'];
+    const done = flags.filter(f => state[f] === true).length;
+    const pct = Math.round((done/flags.length)*100);
+    $('#progressBar').style.width = pct+"%";
+    $('#progressText').textContent = pct+"%";
+    // Score recompute as well
+    $('#score').textContent = totalScore();
+  }
+
+  // EX: Warmup MCQ
+  const warmup = $('[data-ex="warmup"]');
+  function checkWarmup(){
+    const q1 = warmup.querySelector('input[name="q1"]:checked')?.value;
+    const q2 = warmup.querySelector('input[name="q2"]:checked')?.value;
+    const ok = (q1==='am') && (q2==='is');
+    setStatus(warmup, ok);
+    setProgress('warmup', ok);
+  }
+
+  // EX: Match drag & drop
+  const tokens = $('#tokens');
+  let dragData = null;
+  tokens?.addEventListener('dragstart', e => {
+    if(e.target.classList.contains('token')){
+      dragData = e.target; e.dataTransfer.setData('text/plain', e.target.dataset.token);
+    }
+  });
+  $$('#matchZones .dropzone').forEach(z => {
+    z.addEventListener('dragover', e => e.preventDefault());
+    z.addEventListener('drop', e => {
+      e.preventDefault();
+      if(!dragData) return;
+      z.textContent = dragData.textContent;
+      z.classList.add('filled');
+      z.dataset.value = dragData.dataset.token;
+    });
+  });
+  function checkMatch(){
+    const zones = $$('#matchZones .dropzone');
+    const ok = zones.every(z => (z.dataset.value||'').toLowerCase() === z.dataset.solution);
+    setStatus($('#ex1'), ok);
+    setProgress('match', ok);
+  }
+
+  // EX: Fill
+  const fillMap = {
+    f1: ['am'],
+    f2: ['are'],
+    f3: ['is'],
+    f4: ['are not','aren\'t'],
+    f5: ['are'],
+    f6: ['is']
+  };
+  function checkFill(){
+    let okAll = true;
+    for(const [id, answers] of Object.entries(fillMap)){
+      const el = document.querySelector(`[data-id="${id}"]`);
+      const val = (el.value||'').trim().toLowerCase();
+      const ok = answers.includes(val);
+      colorField(el, ok);
+      okAll = okAll && ok;
+    }
+    setStatus($('#ex2'), okAll);
+    setProgress('fill', okAll);
+  }
+
+  // EX: Transform
+  // Accept both contracted and full forms where natural
+  const tAccept = {
+    t1n: ['he is not at work.','he isn\'t at work.'],
+    t1q: ['is he at work?'],
+    t2n: ['they are not late.','they aren\'t late.'],
+    t2q: ['are they late?'],
+    t3n: ['i am not hungry.','i\'m not hungry.'],
+    t3q: ['am i hungry?']
+  };
+  function normalize(s){
+    return (s||'').toLowerCase().replace(/\s+/g,' ').trim().replace(/[ ]*([?.!])/g,'$1');
+  }
+  function checkTransform(){
+    let okAll = true;
+    for(const [id, arr] of Object.entries(tAccept)){
+      const el = document.querySelector(`[data-id="${id}"]`);
+      const val = normalize(el.value);
+      const ok = arr.includes(val);
+      colorField(el, ok);
+      okAll = okAll && ok;
+    }
+    setStatus($('#ex3'), okAll);
+    setProgress('transform', okAll);
+  }
+
+  // EX: Selects
+  const sAns = { s1:'am', s2:'isn\'t', s3:'are', s4:'is' };
+  function checkSelects(){
+    let okAll = true;
+    for(const [id, ans] of Object.entries(sAns)){
+      const el = document.querySelector(`[data-id="${id}"]`);
+      const ok = (el.value === ans);
+      colorField(el, ok);
+      okAll = okAll && ok;
+    }
+    setStatus($('#ex4'), okAll);
+    setProgress('selects', okAll);
+  }
+
+  // Common UI helpers
+  function colorField(el, ok){
+    el.style.outline = ok ? '2px solid #22c55e' : '2px solid #ef4444';
+  }
+  function setStatus(section, ok){
+    const pill = section.querySelector('[data-status]');
+    pill.textContent = ok ? 'Готово' : 'Исправьте ответы';
+    pill.classList.remove('warn','bad','ok');
+    pill.classList.add(ok ? 'ok' : 'bad');
+  }
+
+  // Buttons wiring (per section)
+  $$('.exercise').forEach(section => {
+    section.querySelector('[data-check]')?.addEventListener('click', () => {
+      const type = section.dataset.ex;
+      if(type==='warmup') checkWarmup();
+      if(type==='match') checkMatch();
+      if(type==='fill') checkFill();
+      if(type==='transform') checkTransform();
+      if(type==='selects') checkSelects();
+    });
+    section.querySelector('[data-show]')?.addEventListener('click', () => showAnswers(section.dataset.ex));
+  });
+
+  function showAnswers(type){
+    if(type==='warmup'){
+      warmup.querySelector('input[name="q1"][value="am"]').checked = true;
+      warmup.querySelector('input[name="q2"][value="is"]').checked = true;
+    }
+    if(type==='match'){
+      $$('#matchZones .dropzone').forEach(z => { z.textContent = z.dataset.solution; z.dataset.value = z.dataset.solution; z.classList.add('filled'); });
+    }
+    if(type==='fill'){
+      for(const [id, answers] of Object.entries(fillMap)){
+        const el = document.querySelector(`[data-id="${id}"]`);
+        el.value = answers[0];
+      }
+    }
+    if(type==='transform'){
+      for(const [id, arr] of Object.entries(tAccept)){
+        const el = document.querySelector(`[data-id="${id}"]`);
+        el.value = arr[0][0].toUpperCase()+arr[0].slice(1);
+      }
+    }
+    if(type==='selects'){
+      for(const [id, ans] of Object.entries(sAns)){
+        const el = document.querySelector(`[data-id="${id}"]`);
+        el.value = ans;
+      }
+    }
+  }
+
+  // Total score
+  function totalScore(){
+    let points = 0, max = 0;
+    // warmup: 2
+    max += 2; const w1 = warmup.querySelector('input[name="q1"]:checked')?.value; const w2 = warmup.querySelector('input[name="q2"]:checked')?.value; if(w1==='am') points++; if(w2==='is') points++;
+    // match: 7
+    max += 7; $$('#matchZones .dropzone').forEach(z => { if((z.dataset.value||'').toLowerCase()===z.dataset.solution) points++; });
+    // fill: 6
+    max += 6; for(const [id, answers] of Object.entries(fillMap)){ const el = document.querySelector(`[data-id="${id}"]`); const v=(el.value||'').trim().toLowerCase(); if(answers.includes(v)) points++; }
+    // transform: 6 (3x2)
+    max += 6; for(const [id, arr] of Object.entries(tAccept)){ const el = document.querySelector(`[data-id="${id}"]`); const v=normalize(el.value); if(arr.includes(v)) points++; }
+    // selects: 4
+    max += 4; for(const [id, ans] of Object.entries(sAns)){ const el = document.querySelector(`[data-id="${id}"]`); if(el.value===ans) points++; }
+
+    return Math.round(points/max*100);
+  }
+
+  document.getElementById('recalc')?.addEventListener('click', () => {
+    $('#score').textContent = totalScore();
+  });
+
+  // Restore any saved completion flags and update UI
+  updateProgressUI();
+})();
+</script>
+</body>
+</html>
