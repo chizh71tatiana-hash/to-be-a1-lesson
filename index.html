@@ -167,7 +167,7 @@
 
     <!-- Разминка -->
     <section id="warmup" class="card exercise" data-ex="warmup">
-      <h2>0) Разминка: мини‑тест (2 вопроса)</h2>
+      <h2>0) Разминка: мини‑тест (6 вопросов)</h2>
       <form>
         <p><b>1.</b> I ___ a student.
           <label><input type="radio" name="q1" value="am"> am</label>
@@ -179,13 +179,33 @@
           <label><input type="radio" name="q2" value="is"> is</label>
           <label><input type="radio" name="q2" value="are"> are</label>
         </p>
+        <p><b>3.</b> They ___ happy.
+          <label><input type="radio" name="q3" value="am"> am</label>
+          <label><input type="radio" name="q3" value="is"> is</label>
+          <label><input type="radio" name="q3" value="are"> are</label>
+        </p>
+        <p><b>4.</b> It ___ Monday.
+          <label><input type="radio" name="q4" value="am"> am</label>
+          <label><input type="radio" name="q4" value="is"> is</label>
+          <label><input type="radio" name="q4" value="are"> are</label>
+        </p>
+        <p><b>5.</b> We ___ from Italy.
+          <label><input type="radio" name="q5" value="am"> am</label>
+          <label><input type="radio" name="q5" value="is"> is</label>
+          <label><input type="radio" name="q5" value="are"> are</label>
+        </p>
+        <p><b>6.</b> He ___ my brother.
+          <label><input type="radio" name="q6" value="am"> am</label>
+          <label><input type="radio" name="q6" value="is"> is</label>
+          <label><input type="radio" name="q6" value="are"> are</label>
+        </p>
       </form>
       <div class="check-row">
         <button class="btn small" data-check>Проверить</button>
         <span class="pill warn" data-status>Не проверено</span>
         <button class="btn ghost small" data-show>Показать ответы</button>
       </div>
-      <p class="note">Подсказка: <span class="hint">I <b>am</b>, she <b>is</b></span>.</p>
+      <p class="note">Подсказка: <span class="hint">I <b>am</b>, she <b>is</b>, they <b>are</b></span>.</p>
     </section>
 
     <!-- Теория -->
@@ -290,6 +310,21 @@
           <label>Отрицание <textarea data-id="t3n"></textarea></label>
           <label>Вопрос <textarea data-id="t3q"></textarea></label>
         </div>
+        <div>
+          <p><b>d)</b> We are at home.</p>
+          <label>Отрицание <textarea data-id="t4n"></textarea></label>
+          <label>Вопрос <textarea data-id="t4q"></textarea></label>
+        </div>
+        <div>
+          <p><b>e)</b> She is a teacher.</p>
+          <label>Отрицание <textarea data-id="t5n"></textarea></label>
+          <label>Вопрос <textarea data-id="t5q"></textarea></label>
+        </div>
+        <div>
+          <p><b>f)</b> They are in the park.</p>
+          <label>Отрицание <textarea data-id="t6n"></textarea></label>
+          <label>Вопрос <textarea data-id="t6q"></textarea></label>
+        </div>
       </div>
       <div class="check-row">
         <button class="btn small" data-check>Проверить</button>
@@ -299,9 +334,10 @@
       <p class="note">Не забывайте инверсию в вопросе (глагол впереди): <span class="kbd">Are they…?</span></p>
     </section>
 
+    <!-- Видео + вопрос -->
     <!-- Практика 4: диалоги -->
     <section id="ex4" class="card exercise" data-ex="selects">
-      <h2>5) Практика: мини‑диалоги</h2>
+      <h2>6) Практика: мини‑диалоги</h2>
       <p>Выберите вариант, чтобы закончить реплики.</p>
       <div class="grid cols-2">
         <div>
@@ -334,7 +370,7 @@
 
     <!-- Типичные ошибки -->
     <section class="card">
-      <h2>6) Типичные ошибки (и как их избежать)</h2>
+      <h2>7) Типичные ошибки (и как их избежать)</h2>
       <ul>
         <li><b>∅ глагола be</b>: ✗ <em>I in the office</em> → ✓ <em>I’m in the office.</em></li>
         <li><b>Неправильная форма</b>: ✗ <em>She are…</em> → ✓ <em>She is…</em></li>
@@ -410,16 +446,18 @@
     const pct = Math.round((done/flags.length)*100);
     $('#progressBar').style.width = pct+"%";
     $('#progressText').textContent = pct+"%";
-    // Score recompute as well
     $('#score').textContent = totalScore();
   }
 
-  // EX: Warmup MCQ
+  // EX: Warmup MCQ (6)
   const warmup = $('[data-ex="warmup"]');
   function checkWarmup(){
-    const q1 = warmup.querySelector('input[name="q1"]:checked')?.value;
-    const q2 = warmup.querySelector('input[name="q2"]:checked')?.value;
-    const ok = (q1==='am') && (q2==='is');
+    const a = {q1:'am', q2:'is', q3:'are', q4:'is', q5:'are', q6:'is'};
+    let ok = true;
+    for(const [name, ans] of Object.entries(a)){
+      const v = warmup.querySelector(`input[name="${name}"]:checked`)?.value;
+      ok = ok && (v===ans);
+    }
     setStatus(warmup, ok);
     setProgress('warmup', ok);
   }
@@ -454,7 +492,7 @@
     f1: ['am'],
     f2: ['are'],
     f3: ['is'],
-    f4: ['are not','aren\'t'],
+    f4: ['are'],
     f5: ['are'],
     f6: ['is']
   };
@@ -471,15 +509,20 @@
     setProgress('fill', okAll);
   }
 
-  // EX: Transform
-  // Accept both contracted and full forms where natural
+  // EX: Transform (6 items x2)
   const tAccept = {
     t1n: ['he is not at work.','he isn\'t at work.'],
     t1q: ['is he at work?'],
     t2n: ['they are not late.','they aren\'t late.'],
     t2q: ['are they late?'],
     t3n: ['i am not hungry.','i\'m not hungry.'],
-    t3q: ['am i hungry?']
+    t3q: ['am i hungry?'],
+    t4n: ['we are not at home.','we aren\'t at home.'],
+    t4q: ['are we at home?'],
+    t5n: ['she is not a teacher.','she isn\'t a teacher.'],
+    t5q: ['is she a teacher?'],
+    t6n: ['they are not in the park.','they aren\'t in the park.'],
+    t6q: ['are they in the park?']
   };
   function normalize(s){
     return (s||'').toLowerCase().replace(/\s+/g,' ').trim().replace(/[ ]*([?.!])/g,'$1');
@@ -497,9 +540,23 @@
     setProgress('transform', okAll);
   }
 
-  // EX: Selects
+  // EX: Video comprehension
+  
+  // EX: Selects (mini-dialogues)
   const sAns = { s1:'am', s2:'isn\'t', s3:'are', s4:'is' };
   function checkSelects(){
+    let okAll = true;
+    for(const [id, ans] of Object.entries(sAns)){
+      const el = document.querySelector(`[data-id="${id}"]`);
+      const val = (el.value || '').replace(/’/g,"'");
+      const target = (ans || '').replace(/’/g,"'");
+      const ok = (val === target);
+      colorField(el, ok);
+      okAll = okAll && ok;
+    }
+    setStatus($('#ex4'), okAll);
+    setProgress('selects', okAll);
+  }{
     let okAll = true;
     for(const [id, ans] of Object.entries(sAns)){
       const el = document.querySelector(`[data-id="${id}"]`);
@@ -512,9 +569,7 @@
   }
 
   // Common UI helpers
-  function colorField(el, ok){
-    el.style.outline = ok ? '2px solid #22c55e' : '2px solid #ef4444';
-  }
+  function colorField(el, ok){ el.style.outline = ok ? '2px solid #22c55e' : '2px solid #ef4444'; }
   function setStatus(section, ok){
     const pill = section.querySelector('[data-status]');
     pill.textContent = ok ? 'Готово' : 'Исправьте ответы';
@@ -530,6 +585,7 @@
       if(type==='match') checkMatch();
       if(type==='fill') checkFill();
       if(type==='transform') checkTransform();
+      
       if(type==='selects') checkSelects();
     });
     section.querySelector('[data-show]')?.addEventListener('click', () => showAnswers(section.dataset.ex));
@@ -539,6 +595,10 @@
     if(type==='warmup'){
       warmup.querySelector('input[name="q1"][value="am"]').checked = true;
       warmup.querySelector('input[name="q2"][value="is"]').checked = true;
+      warmup.querySelector('input[name="q3"][value="are"]').checked = true;
+      warmup.querySelector('input[name="q4"][value="is"]').checked = true;
+      warmup.querySelector('input[name="q5"][value="are"]').checked = true;
+      warmup.querySelector('input[name="q6"][value="is"]').checked = true;
     }
     if(type==='match'){
       $$('#matchZones .dropzone').forEach(z => { z.textContent = z.dataset.solution; z.dataset.value = z.dataset.solution; z.classList.add('filled'); });
@@ -555,6 +615,7 @@
         el.value = arr[0][0].toUpperCase()+arr[0].slice(1);
       }
     }
+    
     if(type==='selects'){
       for(const [id, ans] of Object.entries(sAns)){
         const el = document.querySelector(`[data-id="${id}"]`);
@@ -566,14 +627,17 @@
   // Total score
   function totalScore(){
     let points = 0, max = 0;
-    // warmup: 2
-    max += 2; const w1 = warmup.querySelector('input[name="q1"]:checked')?.value; const w2 = warmup.querySelector('input[name="q2"]:checked')?.value; if(w1==='am') points++; if(w2==='is') points++;
+    // warmup: 6
+    max += 6; const mapW = {q1:'am', q2:'is', q3:'are', q4:'is', q5:'are', q6:'is'};
+    for(const [name, ans] of Object.entries(mapW)){
+      const v=warmup.querySelector(`input[name="${name}"]:checked`)?.value; if(v===ans) points++;
+    }
     // match: 7
     max += 7; $$('#matchZones .dropzone').forEach(z => { if((z.dataset.value||'').toLowerCase()===z.dataset.solution) points++; });
     // fill: 6
     max += 6; for(const [id, answers] of Object.entries(fillMap)){ const el = document.querySelector(`[data-id="${id}"]`); const v=(el.value||'').trim().toLowerCase(); if(answers.includes(v)) points++; }
-    // transform: 6 (3x2)
-    max += 6; for(const [id, arr] of Object.entries(tAccept)){ const el = document.querySelector(`[data-id="${id}"]`); const v=normalize(el.value); if(arr.includes(v)) points++; }
+    // transform: 12 (6x2)
+    max += 12; for(const [id, arr] of Object.entries(tAccept)){ const el = document.querySelector(`[data-id="${id}"]`); const v=normalize(el.value); if(arr.includes(v)) points++; }
     // selects: 4
     max += 4; for(const [id, ans] of Object.entries(sAns)){ const el = document.querySelector(`[data-id="${id}"]`); if(el.value===ans) points++; }
 
